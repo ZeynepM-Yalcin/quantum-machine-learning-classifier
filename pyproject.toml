@@ -7,6 +7,9 @@ name = "quantum-machine-learning-classifier"
 version = "0.1.0"
 description = "When does a small quantum classifier help, and when does a classical one win?"
 requires-python = ">=3.12"
+dependencies = [
+    "scikit-learn>=1.6",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
