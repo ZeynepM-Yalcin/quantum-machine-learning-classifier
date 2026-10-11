@@ -9,6 +9,7 @@ description = "When does a small quantum classifier help, and when does a classi
 requires-python = ">=3.12"
 dependencies = [
     "scikit-learn>=1.6",
+    "matplotlib>=3.9",
 ]
 
 [tool.setuptools.packages.find]
