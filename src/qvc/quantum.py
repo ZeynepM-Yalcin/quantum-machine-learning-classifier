@@ -1,17 +1,19 @@
-"""A two-qubit PennyLane circuit that encodes a point with two features."""
+"""A two-qubit PennyLane circuit with trainable per-layer rotations."""
 
 import pennylane as qml
 
 N_QUBITS = 2
 
 
-def circuit(x):
-    """Load the two features as rotation angles on both qubits, then measure.
+def circuit(weights, x):
+    """Repeat: load the data as rotations, then apply trainable rotations.
 
-    Each qubit sees both features, so later we can add trainable rotations between
-    the encodings without losing information.
+    Loading the data again in every layer ("data re-uploading") is what lets a deeper
+    circuit draw a more complicated decision boundary.
     """
-    for wire in range(N_QUBITS):
-        qml.RY(x[..., 0], wires=wire)
-        qml.RZ(x[..., 1], wires=wire)
+    for layer in weights:
+        for wire in range(N_QUBITS):
+            qml.RY(x[..., 0], wires=wire)
+            qml.RZ(x[..., 1], wires=wire)
+            qml.Rot(*layer[wire], wires=wire)
     return [qml.expval(qml.PauliZ(wire)) for wire in range(N_QUBITS)]
