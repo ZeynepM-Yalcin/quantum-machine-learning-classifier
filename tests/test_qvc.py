@@ -2,6 +2,14 @@ import numpy as np
 import pytest
 
 from qvc.data import DATASETS, load_dataset
+from qvc.quantum import QuantumClassifier
+
+
+@pytest.fixture(scope="module")
+def trained():
+    X_train, X_test, y_train, y_test = load_dataset("moons", seed=0)
+    model = QuantumClassifier(n_layers=2, steps=60).fit(X_train, y_train)
+    return model, X_test, y_test
 
 
 @pytest.mark.parametrize("name", DATASETS)
@@ -16,3 +24,14 @@ def test_dataset_sizes_and_scaling(name):
 def test_unknown_dataset_is_rejected():
     with pytest.raises(ValueError, match="Unknown dataset"):
         load_dataset("spirals", seed=0)
+
+
+def test_training_learns_moons(trained):
+    model, X_test, y_test = trained
+    assert model.loss_curve_[-1] < model.loss_curve_[0] / 2
+    assert model.score(X_test, y_test) > 0.8
+
+
+def test_parameter_count(trained):
+    model, _, _ = trained
+    assert model.n_parameters == model.weights_.size + model.readout_.size + 1
