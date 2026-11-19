@@ -1,0 +1,121 @@
+dataset,seed,model,train_accuracy,test_accuracy
+blobs,0,Quantum,0.93,0.92
+blobs,0,Logistic regression,0.92,0.92
+blobs,0,SVM (RBF kernel),0.94,0.93
+blobs,0,"SVM, tuned",0.94,0.925
+blobs,1,Quantum,0.99,0.925
+blobs,1,Logistic regression,0.96,0.93
+blobs,1,SVM (RBF kernel),0.97,0.93
+blobs,1,"SVM, tuned",1.0,0.91
+blobs,2,Quantum,1.0,0.93
+blobs,2,Logistic regression,1.0,0.92
+blobs,2,SVM (RBF kernel),1.0,0.925
+blobs,2,"SVM, tuned",1.0,0.925
+blobs,3,Quantum,0.92,0.875
+blobs,3,Logistic regression,0.91,0.9
+blobs,3,SVM (RBF kernel),0.92,0.89
+blobs,3,"SVM, tuned",0.92,0.895
+blobs,4,Quantum,0.95,0.96
+blobs,4,Logistic regression,0.94,0.95
+blobs,4,SVM (RBF kernel),0.96,0.955
+blobs,4,"SVM, tuned",0.96,0.955
+blobs,5,Quantum,0.98,0.9
+blobs,5,Logistic regression,0.97,0.95
+blobs,5,SVM (RBF kernel),0.97,0.95
+blobs,5,"SVM, tuned",0.98,0.945
+blobs,6,Quantum,0.96,0.93
+blobs,6,Logistic regression,0.97,0.93
+blobs,6,SVM (RBF kernel),0.97,0.925
+blobs,6,"SVM, tuned",0.97,0.915
+blobs,7,Quantum,0.97,0.935
+blobs,7,Logistic regression,0.96,0.96
+blobs,7,SVM (RBF kernel),0.96,0.945
+blobs,7,"SVM, tuned",0.96,0.96
+blobs,8,Quantum,0.93,0.915
+blobs,8,Logistic regression,0.93,0.915
+blobs,8,SVM (RBF kernel),0.94,0.915
+blobs,8,"SVM, tuned",0.94,0.92
+blobs,9,Quantum,0.96,0.895
+blobs,9,Logistic regression,0.95,0.895
+blobs,9,SVM (RBF kernel),0.96,0.89
+blobs,9,"SVM, tuned",0.94,0.885
+moons,0,Quantum,1.0,0.945
+moons,0,Logistic regression,0.9,0.815
+moons,0,SVM (RBF kernel),0.95,0.915
+moons,0,"SVM, tuned",1.0,0.935
+moons,1,Quantum,1.0,0.95
+moons,1,Logistic regression,0.86,0.855
+moons,1,SVM (RBF kernel),0.95,0.935
+moons,1,"SVM, tuned",1.0,0.955
+moons,2,Quantum,0.97,0.95
+moons,2,Logistic regression,0.86,0.84
+moons,2,SVM (RBF kernel),0.95,0.92
+moons,2,"SVM, tuned",0.97,0.945
+moons,3,Quantum,0.98,0.92
+moons,3,Logistic regression,0.88,0.85
+moons,3,SVM (RBF kernel),0.91,0.905
+moons,3,"SVM, tuned",1.0,0.915
+moons,4,Quantum,0.96,0.97
+moons,4,Logistic regression,0.9,0.865
+moons,4,SVM (RBF kernel),0.94,0.91
+moons,4,"SVM, tuned",0.93,0.915
+moons,5,Quantum,1.0,0.98
+moons,5,Logistic regression,0.81,0.885
+moons,5,SVM (RBF kernel),0.95,0.955
+moons,5,"SVM, tuned",0.98,0.975
+moons,6,Quantum,0.99,0.97
+moons,6,Logistic regression,0.88,0.865
+moons,6,SVM (RBF kernel),0.89,0.93
+moons,6,"SVM, tuned",0.98,0.975
+moons,7,Quantum,1.0,0.94
+moons,7,Logistic regression,0.88,0.85
+moons,7,SVM (RBF kernel),0.93,0.92
+moons,7,"SVM, tuned",1.0,0.94
+moons,8,Quantum,0.99,0.94
+moons,8,Logistic regression,0.89,0.865
+moons,8,SVM (RBF kernel),0.93,0.925
+moons,8,"SVM, tuned",0.99,0.955
+moons,9,Quantum,0.96,0.95
+moons,9,Logistic regression,0.9,0.88
+moons,9,SVM (RBF kernel),0.97,0.92
+moons,9,"SVM, tuned",0.97,0.94
+circles,0,Quantum,1.0,0.965
+circles,0,Logistic regression,0.59,0.48
+circles,0,SVM (RBF kernel),0.99,0.97
+circles,0,"SVM, tuned",1.0,0.95
+circles,1,Quantum,0.99,0.975
+circles,1,Logistic regression,0.52,0.465
+circles,1,SVM (RBF kernel),0.99,0.98
+circles,1,"SVM, tuned",0.99,0.97
+circles,2,Quantum,1.0,0.975
+circles,2,Logistic regression,0.58,0.485
+circles,2,SVM (RBF kernel),0.99,0.985
+circles,2,"SVM, tuned",0.99,0.985
+circles,3,Quantum,1.0,0.96
+circles,3,Logistic regression,0.59,0.48
+circles,3,SVM (RBF kernel),0.98,0.97
+circles,3,"SVM, tuned",0.98,0.975
+circles,4,Quantum,0.99,0.955
+circles,4,Logistic regression,0.58,0.425
+circles,4,SVM (RBF kernel),0.97,0.97
+circles,4,"SVM, tuned",0.98,0.965
+circles,5,Quantum,1.0,0.97
+circles,5,Logistic regression,0.54,0.515
+circles,5,SVM (RBF kernel),1.0,0.985
+circles,5,"SVM, tuned",1.0,0.985
+circles,6,Quantum,1.0,0.96
+circles,6,Logistic regression,0.5,0.505
+circles,6,SVM (RBF kernel),1.0,0.965
+circles,6,"SVM, tuned",1.0,0.97
+circles,7,Quantum,1.0,0.97
+circles,7,Logistic regression,0.55,0.515
+circles,7,SVM (RBF kernel),0.99,0.98
+circles,7,"SVM, tuned",0.99,0.98
+circles,8,Quantum,1.0,0.94
+circles,8,Logistic regression,0.55,0.485
+circles,8,SVM (RBF kernel),0.98,0.955
+circles,8,"SVM, tuned",0.99,0.975
+circles,9,Quantum,1.0,0.975
+circles,9,Logistic regression,0.59,0.455
+circles,9,SVM (RBF kernel),1.0,0.98
+circles,9,"SVM, tuned",1.0,0.98
