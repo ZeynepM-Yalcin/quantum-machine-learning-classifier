@@ -1,4 +1,4 @@
-"""Draw the figures from the CSV files in results/, and print the summary tables."""
+"""Draw the README figures from the CSV files in results/, and print the summary tables."""
 
 import csv
 from collections import defaultdict
@@ -9,8 +9,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import ListedColormap
 
+from qvc.classical import classical_models
 from qvc.data import DATASETS, load_dataset
+from qvc.quantum import QuantumClassifier
 
 ROOT = Path(__file__).parents[1]
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8a8a8a"
@@ -54,6 +57,33 @@ def plot_datasets():
     plt.show()
 
 
+def plot_boundaries():
+    grid = np.linspace(-2.0, 2.0, 150)
+    xx, yy = np.meshgrid(grid, grid)
+    points = np.column_stack([xx.ravel(), yy.ravel()])
+    fig, axes = plt.subplots(3, 3, figsize=(8.4, 8.4), sharex=True, sharey=True)
+    for row, dataset in zip(axes, DATASETS):
+        X_train, X_test, y_train, y_test = load_dataset(dataset, seed=0)
+        classical = classical_models()
+        models = {
+            "Quantum": QuantumClassifier(),
+            "SVM (RBF kernel)": classical["SVM (RBF kernel)"],
+            "Logistic regression": classical["Logistic regression"],
+        }
+        for ax, (name, model) in zip(row, models.items()):
+            model.fit(X_train, y_train)
+            region = model.predict(points).reshape(xx.shape)
+            ax.pcolormesh(xx, yy, region, cmap=ListedColormap(["#dbeafc", "#fde3d5"]), rasterized=True)
+            for label, color, marker in ((0, BLUE, "o"), (1, ORANGE, "^")):
+                ax.scatter(*X_test[y_test == label].T, s=16, c=color, marker=marker,
+                           edgecolors="white", linewidths=0.4)
+            ax.set(xlim=(-2, 2), ylim=(-2, 2), xticks=[], yticks=[], aspect="equal")
+            ax.set_title(f"{name}: {model.score(X_test, y_test):.0%}", loc="left")
+        row[0].set_ylabel(dataset.capitalize(), fontsize=12, color=INK)
+    fig.tight_layout()
+    save(fig, "boundaries")
+
+
 def plot_compare():
     data = load("compare", "dataset", "model")
     names = list(dict.fromkeys(model for _, model in data))
@@ -82,4 +112,5 @@ def plot_compare():
 
 if __name__ == "__main__":
     (ROOT / "figures").mkdir(exist_ok=True)
+    plot_boundaries()
     plot_compare()
