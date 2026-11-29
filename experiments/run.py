@@ -1,7 +1,7 @@
 """Run the experiments and save every individual result as CSV in results/.
 
     python experiments/run.py            # everything
-    python experiments/run.py compare    # or one of: compare
+    python experiments/run.py compare    # or one of: compare, depth
 """
 
 import os
@@ -20,6 +20,7 @@ from qvc.quantum import QuantumClassifier
 
 RESULTS = Path(__file__).parents[1] / "results"
 SEEDS = range(10)
+DEPTHS = (1, 2, 3, 4, 6, 8)
 
 
 def compare(job):
@@ -41,8 +42,21 @@ def compare(job):
     return rows
 
 
+def depth(job):
+    """Accuracy of the quantum classifier as the circuit gets deeper, without noise."""
+    dataset, seed, n_layers = job
+    X_train, X_test, y_train, y_test = load_dataset(dataset, seed)
+    model = QuantumClassifier(n_layers=n_layers, seed=seed).fit(X_train, y_train)
+    return [{
+        "dataset": dataset, "seed": seed, "layers": n_layers,
+        "train_accuracy": model.score(X_train, y_train),
+        "test_accuracy": model.score(X_test, y_test),
+    }]
+
+
 EXPERIMENTS = {
     "compare": (compare, list(product(DATASETS, SEEDS))),
+    "depth": (depth, list(product(DATASETS, SEEDS, DEPTHS))),
 }
 
 
