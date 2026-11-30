@@ -110,7 +110,27 @@ def plot_compare():
         print(f"| {name} | " + " | ".join(f"{c.mean():.1f} ± {c.std(ddof=1):.1f}" for c in cells) + " |")
 
 
+def plot_depth():
+    data = load("depth", "dataset", "layers")
+    depths = sorted({int(d) for _, d in data})
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3), sharey=True)
+    for ax, dataset in zip(axes, DATASETS):
+        for column, color, label in (("train_accuracy", GRAY, "Training data"),
+                                     ("test_accuracy", BLUE, "New data")):
+            mean = [data[dataset, str(d)][column].mean() * 100 for d in depths]
+            ax.plot(depths, mean, "o-", color=color, label=label)
+            print(f"depth {dataset} {column}:", dict(zip(depths, np.round(mean, 1).tolist())))
+        ax.set_title(dataset.capitalize(), loc="left")
+        ax.set_xlabel("Circuit layers")
+        ax.set_xticks(depths)
+    axes[0].set_ylabel("Accuracy (%)")
+    axes[0].legend(loc="lower right")
+    fig.tight_layout()
+    save(fig, "depth")
+
+
 if __name__ == "__main__":
     (ROOT / "figures").mkdir(exist_ok=True)
     plot_boundaries()
     plot_compare()
+    plot_depth()
