@@ -29,6 +29,7 @@ def compare(job):
     X_train, X_test, y_train, y_test = load_dataset(dataset, seed)
     models = {
         "Quantum": QuantumClassifier(seed=seed),
+        "Quantum, no entanglement": QuantumClassifier(entangle=False, seed=seed),
         **classical_models(seed),
     }
     rows = []
