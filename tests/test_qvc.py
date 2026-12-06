@@ -35,3 +35,18 @@ def test_training_learns_moons(trained):
 def test_parameter_count(trained):
     model, _, _ = trained
     assert model.n_parameters == model.weights_.size + model.readout_.size + 1
+
+
+def test_without_entanglement_a_qubit_ignores_the_other_qubits_weights():
+    X = np.random.default_rng(0).uniform(-1, 1, (5, 2))
+    weights = np.random.default_rng(1).uniform(-1, 1, (2, 2, 3))
+    changed = weights.copy()
+    changed[:, 1] += 0.7
+
+    def first_qubit(w, entangle):
+        model = QuantumClassifier(entangle=entangle)
+        model.weights_ = w
+        return model.expectations(X)[:, 0]
+
+    assert np.allclose(first_qubit(weights, False), first_qubit(changed, False))
+    assert not np.allclose(first_qubit(weights, True), first_qubit(changed, True))
