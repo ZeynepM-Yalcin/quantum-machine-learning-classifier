@@ -9,6 +9,7 @@ description = "When does a small quantum classifier help, and when does a classi
 requires-python = ">=3.12"
 dependencies = [
     "pennylane>=0.45,<0.46",
+    "pennylane-qiskit>=0.45,<0.46",
     "scikit-learn>=1.6",
     "matplotlib>=3.9",
 ]
