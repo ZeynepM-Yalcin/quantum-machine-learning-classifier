@@ -68,16 +68,18 @@ class QuantumClassifier(ClassifierMixin, BaseEstimator):
         self.bias_ = float(bias)
         return self
 
-    def expectations(self, X):
-        """Measure <Z> on each qubit."""
-        node = qml.QNode(circuit, qml.device("default.qubit", wires=N_QUBITS))
+    def expectations(self, X, device=None, shots=None):
+        """Measure <Z> on each qubit. Pass a noisy device to see what hardware would do."""
+        node = qml.QNode(circuit, device or qml.device("default.qubit", wires=N_QUBITS))
+        if shots is not None:
+            node = qml.set_shots(node, shots=shots)
         return np.stack(node(self.weights_, np.asarray(X), entangle=self.entangle), axis=1)
 
-    def decision_function(self, X):
-        return self.expectations(X) @ self.readout_ + self.bias_
+    def decision_function(self, X, device=None, shots=None):
+        return self.expectations(X, device, shots) @ self.readout_ + self.bias_
 
-    def predict(self, X):
-        return self.classes_[(self.decision_function(X) > 0).astype(int)]
+    def predict(self, X, device=None, shots=None):
+        return self.classes_[(self.decision_function(X, device, shots) > 0).astype(int)]
 
     @property
     def n_parameters(self):
