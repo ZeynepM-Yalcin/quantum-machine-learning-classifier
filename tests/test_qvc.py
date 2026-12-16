@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from qvc.data import DATASETS, load_dataset
+from qvc.noise import noisy_device
 from qvc.quantum import QuantumClassifier
 
 
@@ -50,3 +51,33 @@ def test_without_entanglement_a_qubit_ignores_the_other_qubits_weights():
 
     assert np.allclose(first_qubit(weights, False), first_qubit(changed, False))
     assert not np.allclose(first_qubit(weights, True), first_qubit(changed, True))
+
+
+def test_qiskit_without_noise_matches_pennylane(trained):
+    """Catches qubit-order mistakes between the two libraries."""
+    model, X_test, _ = trained
+    X = X_test[:10]
+    exact = model.expectations(X)
+    sampled = model.expectations(X, noisy_device(0.0), shots=20_000)
+    assert np.allclose(sampled, exact, atol=0.04)
+
+
+def test_noise_weakens_the_signal(trained):
+    model, X_test, _ = trained
+    X = X_test[:10]
+    signals = [
+        np.abs(model.expectations(X, noisy_device(p), shots=5_000)).mean() for p in (0.0, 0.03, 0.1)
+    ]
+    assert signals[0] > signals[1] > signals[2]
+
+
+def test_compiler_shortening_protects_deep_circuits():
+    """Shortening caps the CNOT count, so more of the signal survives in a deep circuit."""
+    model = QuantumClassifier()
+    model.weights_ = np.random.default_rng(0).uniform(-np.pi, np.pi, (8, 2, 3))
+    X = np.random.default_rng(1).uniform(-1.5, 1.5, (10, 2))
+    kept = {
+        shorten: np.abs(model.expectations(X, noisy_device(0.1, shorten=shorten), shots=5_000)).mean()
+        for shorten in (True, False)
+    }
+    assert kept[True] > 1.3 * kept[False]
