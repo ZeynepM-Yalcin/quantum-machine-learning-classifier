@@ -18,6 +18,7 @@ from qvc.quantum import QuantumClassifier
 ROOT = Path(__file__).parents[1]
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8a8a8a"
 INK, MUTED = "#191919", "#666666"
+BLUES = ["#84b9f3", "#519ced", "#257de0", "#1757ac", "#0e3d7e"]
 
 plt.rcParams.update({
     "font.size": 10, "text.color": INK, "axes.labelcolor": MUTED, "axes.edgecolor": "#cccccc",
@@ -42,19 +43,6 @@ def load(name, *keys):
 def save(fig, name):
     fig.savefig(ROOT / "figures" / f"{name}.png")
     plt.close(fig)
-
-
-def plot_datasets():
-    fig, axes = plt.subplots(1, 3, figsize=(10, 3.3))
-    for ax, dataset in zip(axes, DATASETS):
-        X_train, _, y_train, _ = load_dataset(dataset, seed=0)
-        for label, color, marker in ((0, BLUE, "o"), (1, ORANGE, "^")):
-            ax.scatter(*X_train[y_train == label].T, s=18, c=color, marker=marker,
-                       edgecolors="white", linewidths=0.4)
-        ax.set_title(dataset.capitalize(), loc="left")
-        ax.set(xticks=[], yticks=[], aspect="equal")
-    fig.tight_layout()
-    plt.show()
 
 
 def plot_boundaries():
@@ -108,6 +96,11 @@ def plot_compare():
     for name in names:
         cells = [data[d, name]["test_accuracy"] * 100 for d in DATASETS]
         print(f"| {name} | " + " | ".join(f"{c.mean():.1f} ± {c.std(ddof=1):.1f}" for c in cells) + " |")
+    for d in DATASETS:
+        for name in names[1:]:
+            gap = (data[d, "Quantum"]["test_accuracy"] - data[d, name]["test_accuracy"]) * 100
+            half = 2.262 * gap.std(ddof=1) / np.sqrt(len(gap))  # t value for 10 seeds
+            print(f"{d}: quantum minus {name}: {gap.mean():+.1f} (95% CI {gap.mean()-half:+.1f} to {gap.mean()+half:+.1f})")
 
 
 def plot_depth():
@@ -129,8 +122,38 @@ def plot_depth():
     save(fig, "depth")
 
 
+def plot_noise():
+    data = load("noise", "shortened", "two_qubit_error", "layers")
+    levels = sorted({p for _, p, _ in data}, key=float)
+    depths = sorted({int(d) for _, _, d in data})
+    fig, axes = plt.subplots(2, 2, figsize=(9.4, 6.4), sharex=True, sharey="row")
+    for column, shortened, title in ((0, "False", "One CNOT per layer"),
+                                     (1, "True", "Shortened by Qiskit's compiler")):
+        for level, color in zip(levels, BLUES):
+            cells = [data[shortened, level, str(d)] for d in depths]
+            clean = [data[shortened, "0.0", str(d)]["signal"].mean() for d in depths]
+            signal = [c["signal"].mean() / s * 100 for c, s in zip(cells, clean)]
+            accuracy = [c["test_accuracy"].mean() * 100 for c in cells]
+            changed = [c["changed_predictions"].mean() * 100 for c in cells]
+            axes[0, column].plot(depths, signal, "o-", color=color, label=f"{float(level) * 100:g}%")
+            axes[1, column].plot(depths, accuracy, "o-", color=color)
+            for what, values in (("signal", signal), ("accuracy", accuracy), ("changed", changed)):
+                print(f"noise shortened={shortened} {level} {what} %:",
+                      dict(zip(depths, np.round(values, 1).tolist())))
+        axes[0, column].set_title(title, loc="left")
+        axes[1, column].set_xlabel("Circuit layers")
+        axes[1, column].set_xticks(depths)
+    axes[0, 0].set_ylabel("Signal left (% of noise-free)")
+    axes[0, 0].set_ylim(0, 108)
+    axes[1, 0].set_ylabel("Test accuracy (%)")
+    axes[0, 1].legend(title="Two-qubit\ngate error", loc="center left", bbox_to_anchor=(1, 0.5))
+    fig.tight_layout()
+    save(fig, "noise")
+
+
 if __name__ == "__main__":
     (ROOT / "figures").mkdir(exist_ok=True)
     plot_boundaries()
     plot_compare()
     plot_depth()
+    plot_noise()
