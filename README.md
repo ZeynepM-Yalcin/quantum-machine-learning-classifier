@@ -96,9 +96,9 @@ These findings agree with a larger benchmark, [Bowles, Ahmed and Schuld
 (2024)](https://arxiv.org/abs/2403.07059v2), where classical models generally beat quantum
 classifiers and removing entanglement often did no harm.
 
-## Run it yourself
+## Running it yourself
 
-You need Python 3.12 or newer.
+You need Python 3.12 or newer
 
 ```bash
 python -m venv .venv
@@ -125,7 +125,7 @@ print(model.score(X_test, y_test))
 
 | Path | What it does |
 |---|---|
-| `src/qvc/quantum.py` | The quantum circuit and its training. Start here. |
+| `src/qvc/quantum.py` | The quantum circuit and its training. Starting point |
 | `src/qvc/data.py` | The three datasets |
 | `src/qvc/classical.py` | The classical models |
 | `src/qvc/noise.py` | The simulated noisy hardware |
